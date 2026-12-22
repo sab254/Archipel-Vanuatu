@@ -40,7 +40,9 @@ export default defineConfig(() => {
       const content = fs.readFileSync(filePath, 'utf-8');
       const updated = content
         .replaceAll('"/src/assets/', '"/Archipel-Vanuatu/src/assets/')
-        .replaceAll("'/src/assets/", "'/Archipel-Vanuatu/src/assets/");
+        .replaceAll("'/src/assets/", "'/Archipel-Vanuatu/src/assets/")
+        .replaceAll('"src/assets/', '"/Archipel-Vanuatu/src/assets/')
+        .replaceAll("'src/assets/", "'/Archipel-Vanuatu/src/assets/");
       if (updated !== content) {
         fs.writeFileSync(filePath, updated, 'utf-8');
       }
