@@ -1,0 +1,6 @@
+{
+  "name": "Archipel de Vanuatu",
+  "description": "Guide culturel et touristique de l'archipel de Vanuatu : Espiritu Santo, Port-Vila (Éfaté) et Pentecôte, traditions kastom, calendrier des jours fériés et fêtes nationales, visites gratuites et payantes, et coordonnées téléphoniques des hébergements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
