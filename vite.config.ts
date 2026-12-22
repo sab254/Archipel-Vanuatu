@@ -38,11 +38,7 @@ export default defineConfig(() => {
       if (!file.endsWith('.js') && !file.endsWith('.css')) continue;
       const filePath = path.join(assetsDir, file);
       const content = fs.readFileSync(filePath, 'utf-8');
-      const updated = content
-        .replaceAll('"/src/assets/', '"/Archipel-Vanuatu/src/assets/')
-        .replaceAll("'/src/assets/", "'/Archipel-Vanuatu/src/assets/")
-        .replaceAll('"src/assets/', '"/Archipel-Vanuatu/src/assets/')
-        .replaceAll("'src/assets/", "'/Archipel-Vanuatu/src/assets/");
+      const updated = content.replace(/(?<!\/Archipel-Vanuatu)\/src\/assets\//g, '/Archipel-Vanuatu/src/assets/');
       if (updated !== content) {
         fs.writeFileSync(filePath, updated, 'utf-8');
       }
