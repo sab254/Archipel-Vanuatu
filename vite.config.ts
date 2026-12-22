@@ -28,6 +28,25 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+  name: 'fix-github-pages-asset-paths',
+  apply: 'build',
+  closeBundle() {
+    const assetsDir = path.resolve(__dirname, 'dist/assets');
+    if (!fs.existsSync(assetsDir)) return;
+    for (const file of fs.readdirSync(assetsDir)) {
+      if (!file.endsWith('.js') && !file.endsWith('.css')) continue;
+      const filePath = path.join(assetsDir, file);
+      const content = fs.readFileSync(filePath, 'utf-8');
+      const updated = content
+        .replaceAll('"/src/assets/', '"/Archipel-Vanuatu/src/assets/')
+        .replaceAll("'/src/assets/", "'/Archipel-Vanuatu/src/assets/");
+      if (updated !== content) {
+        fs.writeFileSync(filePath, updated, 'utf-8');
+      }
+    }
+  },
+},
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
